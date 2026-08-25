@@ -2,6 +2,7 @@ import requests
 from datetime import datetime, timezone
 
 from Model.stock import Stock
+from Model.company_fundamentals import CompanyFundamentals
 from App.config import settings
 
 
@@ -61,7 +62,11 @@ class AlphaVantageClient:
                 f"Invalid quote data received for {symbol}."
             ) from exc
 
-    def get_fundamentals(self, symbol: str):
+    def get_fundamentals(
+        self,
+        symbol: str
+    ) -> CompanyFundamentals:
+
         symbol = symbol.upper().strip()
 
         response = requests.get(
@@ -79,7 +84,9 @@ class AlphaVantageClient:
         data = response.json()
 
         if "Error Message" in data:
-            raise MarketDataError(data["Error Message"])
+            raise MarketDataError(
+                data["Error Message"]
+            )
 
         if "Note" in data:
             raise MarketDataError(
@@ -91,7 +98,62 @@ class AlphaVantageClient:
                 f"No fundamental data returned for {symbol}."
             )
 
-        return data
+        def to_float(value):
+            if value in (None, "", "None", "N/A"):
+                return None
+
+            try:
+                return float(value)
+            except (TypeError, ValueError):
+                return None
+
+        return CompanyFundamentals(
+            # Basic information
+            symbol=data.get("Symbol", symbol),
+            company_name=data.get("Name", ""),
+
+            # Valuation
+            market_cap=to_float(
+                data.get("MarketCapitalization")
+            ),
+            pe_ratio=to_float(
+                data.get("PERatio")
+            ),
+            eps=to_float(
+                data.get("EPS")
+            ),
+
+            # Profitability
+            revenue=to_float(
+                data.get("RevenueTTM")
+            ),
+            profit_margin=to_float(
+                data.get("ProfitMargin")
+            ),
+            return_on_equity=to_float(
+                data.get("ReturnOnEquityTTM")
+            ),
+
+            # Financial health
+            debt_to_equity=to_float(
+                data.get("DebtToEquity")
+            ),
+
+            # Dividends
+            dividend_yield=to_float(
+                data.get("DividendYield")
+            ),
+
+            # Growth
+            revenue_growth=to_float(
+                data.get("QuarterlyRevenueGrowthYOY")
+            ),
+            earnings_growth=to_float(
+                data.get("QuarterlyEarningsGrowthYOY")
+            ),
+            eps_growth=None,
+        )
+
 
 market_data_client = AlphaVantageClient(
     settings.alpha_vantage_api_key
