@@ -1,5 +1,12 @@
 <Solution>
-  <Project Path="StockScreener.pyproj" Type="888888a0-9f3d-457c-b088-3a5042f75d52">
+  <Folder Name="/Solution Items/">
+    <File Path=".env" />
+    <File Path=".env.example" />
+    <File Path=".gitignore" />
+    <File Path="README.md" />
+    <File Path="requirements.txt" />
+  </Folder>
+  <Project Path="StockScreener.pyproj" Type="888888a0-9f3d-457c-b088-3a5042f75d52" Id="1186ec69-d555-40a3-b295-a84f63a5cabf">
     <Build Project="false" />
   </Project>
 </Solution>

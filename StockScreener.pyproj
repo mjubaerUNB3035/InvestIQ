@@ -21,7 +21,71 @@
     <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="API\main.py" />
+    <Compile Include="API\routes\data.py" />
+    <Compile Include="API\routes\screening.py" />
+    <Compile Include="API\routes\__init__.py" />
+    <Compile Include="API\__init__.py" />
+    <Compile Include="App\config.py" />
+    <Compile Include="App\__init__.py" />
+    <Compile Include="Data\database.py" />
+    <Compile Include="Data\providers.py" />
+    <Compile Include="Data\schema.py" />
+    <Compile Include="Data\__init__.py" />
+    <Compile Include="Model\company_fundamentals.py" />
+    <Compile Include="Model\stock.py" />
+    <Compile Include="Screener\results.py" />
+    <Compile Include="Screener\rules\base.py" />
+    <Compile Include="Screener\rules\dividends\dividend_yeild.py" />
+    <Compile Include="Screener\rules\dividends\__init__.py" />
+    <Compile Include="Screener\rules\financial_health\debt_to_equity.py" />
+    <Compile Include="Screener\rules\financial_health\__init__.py" />
+    <Compile Include="Screener\rules\growth\earnings_growth.py" />
+    <Compile Include="Screener\rules\growth\eps_growth.py" />
+    <Compile Include="Screener\rules\growth\revenue_growth.py" />
+    <Compile Include="Screener\rules\growth\__init__.py" />
+    <Compile Include="Screener\rules\profitability\profit_margin.py" />
+    <Compile Include="Screener\rules\profitability\roe.py" />
+    <Compile Include="Screener\rules\profitability\__init__.py" />
+    <Compile Include="Screener\rules\valuation\market_cap.py" />
+    <Compile Include="Screener\rules\valuation\pe_ratio.py" />
+    <Compile Include="Screener\rules\valuation\__init__.py" />
+    <Compile Include="Screener\screening_service.py" />
+    <Compile Include="Screener\stock_screener.py" />
+    <Compile Include="Screener\__init__.py" />
     <Compile Include="StockScreener.py" />
+    <Compile Include="Test\dividend_rules.py" />
+    <Compile Include="Test\financial_health_rules.py" />
+    <Compile Include="Test\growth_rules.py" />
+    <Compile Include="Test\multi_stock_screening.py" />
+    <Compile Include="Test\profitability_rules.py" />
+    <Compile Include="Test\screening_engine.py" />
+    <Compile Include="Test\test_stock_screener.py" />
+    <Compile Include="Test\valuation_rules.py" />
+    <Compile Include="Test\__init__.py" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="API\routes\" />
+    <Folder Include="App\" />
+    <Folder Include="Data\ingestion\" />
+    <Folder Include="Data\models\" />
+    <Folder Include="Data\services\" />
+    <Folder Include="Data\normalization\" />
+    <Folder Include="Data\providers\" />
+    <Folder Include="Data\storage\" />
+    <Folder Include="API\" />
+    <Folder Include="Data\storage\repositories\" />
+    <Folder Include="migration\" />
+    <Folder Include="Screener\" />
+    <Folder Include="Screener\rules\" />
+    <Folder Include="Screener\rules\dividends\" />
+    <Folder Include="Screener\rules\financial_health\" />
+    <Folder Include="Screener\rules\growth\" />
+    <Folder Include="Screener\rules\profitability\" />
+    <Folder Include="Screener\rules\valuation\" />
+    <Folder Include="Test\" />
+    <Folder Include="Data\" />
+    <Folder Include="Model\" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\Python Tools\Microsoft.PythonTools.targets" />
   <!-- Uncomment the CoreCompile target to enable the Build command in
